@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NextGen Social</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-container">
+        <div class="auth-card">
+            <h1>NextGen</h1>
+            <input type="text" id="reg-username" placeholder="Username">
+            <input type="email" id="auth-email" placeholder="E-Mail">
+            <input type="password" id="auth-password" placeholder="Passwort (min. 6 Zeichen)">
+            <button id="btn-signup">Registrieren</button>
+            <button id="btn-login" class="btn-secondary">Login</button>
+        </div>
+    </div>
+
+    <div id="app" style="display:none;">
+        <header>
+            <span>NextGen</span>
+            <button id="btn-logout">Logout</button>
+        </header>
+
+        <main id="main-content">
+            <div id="section-feed">
+                <button id="btn-open-post-modal" class="btn-main-action">➕ Beitrag erstellen</button>
+                <div id="feed"></div>
+            </div>
+
+            <div id="post-modal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <h3>Neuer Beitrag</h3>
+                    <textarea id="post-text" placeholder="Was willst du sagen?"></textarea>
+                    <div class="post-options">
+                        <button id="btn-open-camera">📸 Bild aufnehmen</button>
+                        <select id="post-privacy">
+                            <option value="public">🌍 Alle</option>
+                            <option value="friends">👥 Nur Freunde</option>
+                        </select>
+                    </div>
+                    <div id="snap-preview"></div>
+                    <div class="modal-buttons">
+                        <button id="btn-send-post">Posten</button>
+                        <button id="btn-close-post-modal" class="btn-secondary">Abbrechen</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="camera-overlay" style="display:none;">
+                <video id="video" autoplay playsinline></video>
+                <button id="btn-take-photo">📸 Foto machen</button>
+                <button id="btn-close-camera">X</button>
+            </div>
+
+            <div id="section-friends" style="display:none;">
+                <div class="input-box">
+                    <input type="text" id="friend-username" placeholder="Username suchen...">
+                    <button id="btn-add-friend">Adden</button>
+                </div>
+                <h3>Anfragen</h3>
+                <div id="friend-requests"></div>
+                <h3>Freunde</h3>
+                <div id="friend-list"></div>
+            </div>
+
+            <div id="section-chat" style="display:none;">
+                <div class="chat-header">
+                    <button id="btn-chat-back">⬅</button>
+                    <span id="chat-with-name"></span>
+                </div>
+                <div id="chat-messages"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Nachricht...">
+                    <button id="btn-send-chat">Senden</button>
+                </div>
+            </div>
+
+            <div id="section-profile" style="display:none;">
+                <div class="profile-header">
+                    <h2 id="profile-name">Username</h2>
+                    <p id="profile-friend-count">Freunde: 0</p>
+                </div>
+                <h3>Deine Beiträge</h3>
+                <div id="my-posts"></div>
+            </div>
+        </main>
+
+        <nav class="navbar">
+            <div class="nav-item" id="nav-feed">🏠</div>
+            <div class="nav-item" id="nav-friends">👥</div>
+            <div class="nav-item" id="nav-profile">👤</div>
+        </nav>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
